@@ -14,14 +14,16 @@ Everything is in Brazilian Portuguese, because the audience and the whole team a
 
 Don't invent names, e-mails, photos or institutional text, since the site speaks for the church. Mark anything the team still has to confirm with `{/* TODO: confirmar com a equipe */}`, and use `FotoPlaceholder` for photos without image-use authorization. There is no official e-mail yet, so the site shows none.
 
+The agenda computes real dates from the fixed schedule, so a service that doesn't happen (a holiday, for example) stays on the site until someone adds it to `SUSPENSOES`. One-off events go in `EVENTOS_ESPECIAIS`.
+
 ## Commands
 
 ```bash
-bash scripts/checar.sh   # type-check + build; has to pass before a PR
+bash scripts/checar.sh   # type-check, tests and build; has to pass before a PR
 npm run dev              # http://localhost:5173/site-inr/
 ```
 
-`npm run build` alone doesn't type-check, because Vite skips `tsc`. There is no lint, format or test setup yet.
+`npm run build` alone doesn't type-check, because Vite skips `tsc`. Tests run with Vitest (`npm test`). There is no lint or format setup yet.
 
 ## Decisions the code doesn't explain
 
@@ -38,7 +40,7 @@ npm run dev              # http://localhost:5173/site-inr/
 ## Scope
 
 - **Phase 1:** the pages are live. Remaining: SEO (Open Graph, sitemap), LGPD privacy policy, real photos once authorized.
-- **Phase 2 (in progress):** dynamic agenda with filters, boletim/avisos, online services, per-ministry pages, "Novo aqui?", secretaria services. `// TODO Fase 2` marks the spots; remove each marker when its page is built. Issues labelled `aprovar antes do merge` need the church to approve the text first.
+- **Phase 2 (in progress):** dynamic agenda with filters (built), boletim/avisos, online services, per-ministry pages, "Novo aqui?", secretaria services. `// TODO Fase 2` marks the spots; remove each marker when its page is built. Issues labelled `aprovar antes do merge` need the church to approve the text first.
 - **Phases 3–4 (don't build):** leader area and login, space reservations, event registration, financial transparency (waits for real numbers from the junta).
 
 The ordered task list is the pinned "Roteiro" issue on GitHub.
