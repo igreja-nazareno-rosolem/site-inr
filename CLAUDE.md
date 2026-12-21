@@ -37,8 +37,8 @@ npm run dev              # http://localhost:5173/site-inr/
 
 ## Scope
 
-- **Phase 1 (current):** the pages are live. Remaining: SEO (Open Graph, sitemap), LGPD privacy policy, real photos once authorized.
-- **Phase 2 (structure for it, don't build):** dynamic agenda with filters, boletim/avisos, online services, per-ministry pages, "Novo aqui?", secretaria services. `// TODO Fase 2` marks the spots.
+- **Phase 1:** the pages are live. Remaining: SEO (Open Graph, sitemap), LGPD privacy policy, real photos once authorized.
+- **Phase 2 (in progress):** dynamic agenda with filters, boletim/avisos, online services, per-ministry pages, "Novo aqui?", secretaria services. `// TODO Fase 2` marks the spots; remove each marker when its page is built. Issues labelled `aprovar antes do merge` need the church to approve the text first.
 - **Phases 3–4 (don't build):** leader area and login, space reservations, event registration, financial transparency (waits for real numbers from the junta).
 
 The ordered task list is the pinned "Roteiro" issue on GitHub.
