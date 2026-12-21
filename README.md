@@ -28,8 +28,9 @@ Site institucional da **Igreja do Nazareno Rosolém (INR)** — Hortolândia/SP.
 | `npm run build` | Build de produção → `dist/` |
 | `npm run preview` | Serve o build de produção localmente |
 | `npx tsc --noEmit` | Checagem de tipos (⚠️ o build do Vite **não** roda o `tsc`) |
+| `bash scripts/checar.sh` | Roda a checagem de tipos e o build, e lista o que falhou |
 
-> Antes de abrir um PR, rode `npm run build` e `npx tsc --noEmit` — ambos devem passar.
+> Antes de abrir um PR, rode `bash scripts/checar.sh`: precisa passar.
 
 ## Rodando localmente
 
@@ -98,4 +99,5 @@ Para o site funcionar, o GitHub Pages precisa estar configurado em **Settings �
 ## Documentação adicional
 
 - [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) — tokens, classes e componentes do Design System
-- [`CLAUDE.md`](./CLAUDE.md) — guia do projeto (arquitetura, escopo das fases, conteúdo canônico)
+- [`CLAUDE.md`](./CLAUDE.md) — guia para o Claude Code (decisões, regras de conteúdo, escopo das fases)
+- [`REVIEW.md`](./REVIEW.md) — o que conferir ao revisar um PR
