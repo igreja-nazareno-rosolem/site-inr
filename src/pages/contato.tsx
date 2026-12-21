@@ -9,7 +9,7 @@ export default function Contato() {
       <HeroPagina
         sobretitulo="Central de Contatos"
         titulo="Com quem falar"
-        texto="Escolha o assunto e fale direto pelo WhatsApp. Atendimento pastoral de segunda a sexta, das 9h às 18h."
+        texto="Escolha o assunto e fale direto pelo WhatsApp. Atendimento pastoral de segunda a sexta, das 9h às 17h."
         foto="fotos/foto2.jpg"
       />
 
