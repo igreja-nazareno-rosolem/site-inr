@@ -45,7 +45,7 @@ Acesse **http://localhost:5173/site-inr/** (a base `/site-inr/` faz parte da URL
 
 ```
 src/
-  App.tsx                  → Rotas (wouter) + Estrutura (Cabecalho/Rodape). Registre páginas novas aqui.
+  App.tsx                  → Rotas (wouter) + Estrutura (Cabecalho/Rodape). Registre páginas novas aqui e em lib/rotas.ts.
   pages/                   → Uma página por arquivo (inicio, sobre, lideranca, ...)
   components/
     design-system/         → Primitivos React do Design System INR (Botao, Cartao, Chip, ...)
@@ -56,8 +56,10 @@ src/
   index.css                → Tokens da marca (cores, gradientes, Manrope)
   lib/
     dados-igreja.ts        → Dados canônicos da igreja (conteúdo aprovado)
+    rotas.ts               → Lista de páginas (caminho, título e descrição), usada pelo roteador, pelo build e pelo sitemap
     pix.ts                 → Payload EMV do PIX (QR Code)
     utils.ts               → util `cn()` (clsx + tailwind-merge)
+vite/paginas-estaticas.ts  → Gera no build um HTML por página, 404.html e sitemap.xml
 public/                    → Assets estáticos (logos, fotos/, robots.txt)
 ```
 

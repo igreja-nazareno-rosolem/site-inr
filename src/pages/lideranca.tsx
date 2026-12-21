@@ -2,6 +2,7 @@ import { AvatarIniciais, Cartao, Chip, FotoPlaceholder, TituloSecao } from "@/co
 import { HeroPagina } from "@/components/hero-pagina";
 import { Icone } from "@/components/icones/icones";
 import { EQUIPE, PASTORES } from "@/lib/dados-igreja";
+import { descricaoDaRota } from "@/lib/rotas";
 
 export default function Lideranca() {
   const pastorPresidente = PASTORES.find((pastor) => pastor.destaque);
@@ -18,7 +19,7 @@ export default function Lideranca() {
             da nossa família
           </>
         }
-        texto="Conheça os pastores e líderes que servem a INR com dedicação e amor."
+        texto={descricaoDaRota("/lideranca")}
         foto="fotos/foto7.jpg"
       />
 

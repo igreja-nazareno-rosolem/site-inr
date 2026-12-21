@@ -71,7 +71,7 @@ Classes específicas de página já portadas: hero com foto (`inr-hero-photo`), 
 
 ## Fotos e logos
 
-Aprovadas no handoff e disponíveis em `public/`: `logo-inr-branco.png` (nav/rodapé), `logo-inr-app.jpg` (favicon) e `fotos/foto1..7.jpg` (heros: 1=início, 2=contato, 3=ministérios, 4=sobre, 6=contribua, 7=liderança; 5 reservada à agenda dinâmica da Fase 2). Sempre monte URLs com `urlPublica()` (respeita o base `/site-inr/`).
+Aprovadas no handoff e disponíveis em `public/`: `logo-inr-branco.png` (nav/rodapé), `logo-inr-app.jpg`, `favicon-96.png` e `apple-touch-icon.png` (ícones), `compartilhar.jpg` (preview de links) e `fotos/foto1..7.jpg` (heros: 1=início, 2=contato, 3=ministérios, 4=sobre, 6=contribua, 7=liderança; 5 reservada à agenda dinâmica da Fase 2). Sempre monte URLs com `urlPublica()` (respeita o base `/site-inr/`).
 
 ## Nota de escopo
 

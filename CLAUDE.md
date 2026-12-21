@@ -28,7 +28,8 @@ npm run dev              # http://localhost:5173/site-inr/
 - **Stay on Vite, don't rewrite in Next.js.** The site is almost entirely static and hosting has to stay free. Next.js was considered for SEO and rejected as a rewrite for little gain; meta tags, Open Graph and a sitemap cover it.
 - **No shadcn kit.** The INR design system covers the UI. The tokens in `src/index.css` are shadcn-compatible, so `npx shadcn@latest add <component>` works if a ready Radix component is ever needed.
 - **TanStack Query is wired in `App.tsx` but unused**, kept for Phase 2 data. Otherwise keep dependencies few and add one only when a phase needs it.
-- **The base path `/site-inr/`** is set in `vite.config.ts` (`BASE`); the router and `index.html` derive from it. Use `urlPublica()` for `public/` assets, because a hardcoded path breaks if the domain changes.
+- **New pages go in `ROTAS`** (`src/lib/rotas.ts`) and in `PAGINAS` (`src/App.tsx`). The build writes one HTML file per route plus `404.html` and `sitemap.xml` (`vite/paginas-estaticas.ts`), because GitHub Pages returns 404 for a path without a file and WhatsApp reads the preview without running JavaScript.
+- **The base path `/site-inr/`** is set in `vite.config.ts` (`BASE`) and the domain in `src/lib/rotas.ts` (`DOMINIO`); the router, `index.html` and the generated pages derive from them. Use `urlPublica()` for `public/` assets, because a hardcoded path breaks if the domain changes.
 - **Every push to `main` goes live** through `.github/workflows/deploy.yml`.
 
 ## Design
@@ -37,7 +38,7 @@ npm run dev              # http://localhost:5173/site-inr/
 
 ## Scope
 
-- **Phase 1:** the pages are live. Remaining: SEO (Open Graph, sitemap), LGPD privacy policy, real photos once authorized.
+- **Phase 1:** the pages are live. Remaining: LGPD privacy policy, real photos once authorized.
 - **Phase 2 (in progress):** dynamic agenda with filters, boletim/avisos, online services, per-ministry pages, "Novo aqui?", secretaria services. `// TODO Fase 2` marks the spots; remove each marker when its page is built. Issues labelled `aprovar antes do merge` need the church to approve the text first.
 - **Phases 3–4 (don't build):** leader area and login, space reservations, event registration, financial transparency (waits for real numbers from the junta).
 

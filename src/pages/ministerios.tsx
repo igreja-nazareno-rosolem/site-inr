@@ -2,6 +2,7 @@ import { Botao, Cartao, Emblema, Sobretitulo } from "@/components/design-system"
 import { HeroPagina } from "@/components/hero-pagina";
 import { GlifoWhatsApp, Icone } from "@/components/icones/icones";
 import { MINISTERIOS, WHATSAPP, linkWhatsApp, usuarioInstagram } from "@/lib/dados-igreja";
+import { descricaoDaRota } from "@/lib/rotas";
 
 export default function Ministerios() {
   return (
@@ -9,7 +10,7 @@ export default function Ministerios() {
       <HeroPagina
         sobretitulo="Envolva-se"
         titulo="Ministérios da INR"
-        texto="Há um lugar para você servir e crescer. Conheça nossos ministérios e descubra onde participar."
+        texto={descricaoDaRota("/ministerios")}
         foto="fotos/foto3.jpg"
       />
 
