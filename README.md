@@ -28,7 +28,8 @@ Site institucional da **Igreja do Nazareno Rosolém (INR)** — Hortolândia/SP.
 | `npm run build` | Build de produção → `dist/` |
 | `npm run preview` | Serve o build de produção localmente |
 | `npx tsc --noEmit` | Checagem de tipos (⚠️ o build do Vite **não** roda o `tsc`) |
-| `bash scripts/checar.sh` | Roda a checagem de tipos e o build, e lista o que falhou |
+| `npm test` | Testes (Vitest) |
+| `bash scripts/checar.sh` | Roda a checagem de tipos, os testes e o build, e lista o que falhou |
 
 > Antes de abrir um PR, rode `bash scripts/checar.sh`: precisa passar.
 
@@ -55,6 +56,7 @@ src/
     inr-design-system.css  → Camada de classes `inr-*` do Design System
   index.css                → Tokens da marca (cores, gradientes, Manrope)
   lib/
+    agenda.ts              → Cálculo das datas da agenda (com testes)
     dados-igreja.ts        → Dados canônicos da igreja (conteúdo aprovado)
     pix.ts                 → Payload EMV do PIX (QR Code)
     utils.ts               → util `cn()` (clsx + tailwind-merge)
@@ -62,6 +64,14 @@ public/                    → Assets estáticos (logos, fotos/, robots.txt)
 ```
 
 Alias de import: `@/` → `src/` (configurado em `vite.config.ts` e `tsconfig.json`).
+
+## Como atualizar a agenda
+
+Tudo fica em `src/lib/dados-igreja.ts`, e as datas de cada mês são calculadas sozinhas:
+
+- **`AGENDA_SEMANAL`**: programação fixa (toda semana, ou 1ª, 3ª e última do mês)
+- **`EVENTOS_ESPECIAIS`**: eventos com data única, ex.: `{ data: "2027-03-28", hora: "19h00", nome: "…", categoria: "evento", ministerio: "Geral" }`
+- **`SUSPENSOES`**: dias em que um encontro fixo não acontece, ex.: `{ data: "2027-01-01", nome: "Culto de Homens" }`. Sem `nome`, suspende todos os encontros fixos do dia
 
 ## Identidade visual / Design System
 

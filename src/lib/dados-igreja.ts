@@ -103,31 +103,57 @@ export const IDENTIDADE = {
     "Cremos em um Deus que transforma vidas — que restaura o que foi quebrado, cura o que foi ferido e oferece novos começos para todos que se aproximam dEle. Ninguém está longe demais da graça de Deus. Ninguém é caso perdido.",
 } as const;
 
-/* ---------- Cultos da semana ---------- */
-export interface ItemAgenda {
-  dia: string;
+/* ---------- Agenda ---------- */
+export type CategoriaAgenda = "culto" | "evento" | "conferencia" | "reuniao";
+
+export interface Repeticao {
+  /** 0 = domingo … 6 = sábado. */
+  diaSemana: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Qual ocorrência do dia no mês. Sem valor, repete toda semana. */
+  semana?: 1 | 2 | 3 | 4 | "ultima";
+}
+
+interface Encontro {
+  /** Ex.: "8h30". */
   hora: string;
   nome: string;
-  categoria: "culto" | "evento";
+  categoria: CategoriaAgenda;
   ministerio: string;
 }
 
-export const PROXIMOS_CULTOS = [
-  { dia: "Domingo", hora: "8h30", nome: "Culto da Manhã" },
-  { dia: "Domingo", hora: "9h45", nome: "EBD · Escola Bíblica" },
-  { dia: "Domingo", hora: "19h00", nome: "Culto da Noite" },
-] as const;
+export interface ItemAgenda extends Encontro {
+  repeticao: Repeticao;
+}
 
+export interface EventoEspecial extends Encontro {
+  /** Formato AAAA-MM-DD. */
+  data: string;
+}
+
+export interface Suspensao {
+  /** Formato AAAA-MM-DD. */
+  data: string;
+  /** Nome do encontro fixo que não acontece. Sem valor, suspende todos os do dia. */
+  nome?: string;
+}
+
+/** Programação fixa. As datas de cada mês são calculadas em `src/lib/agenda.ts`. */
 export const AGENDA_SEMANAL: ItemAgenda[] = [
-  { dia: "Domingo", hora: "8h30", nome: "Culto da Manhã", categoria: "culto", ministerio: "Geral" },
-  { dia: "Domingo", hora: "9h45", nome: "EBD — Escola Bíblica Dominical", categoria: "culto", ministerio: "DNI" },
-  { dia: "Domingo", hora: "19h00", nome: "Culto da Noite", categoria: "culto", ministerio: "Geral" },
-  { dia: "Terça", hora: "19h30", nome: "Culto de Oração", categoria: "culto", ministerio: "Geral" },
-  { dia: "Sábado", hora: "19h30", nome: "Culto de Jovens e Adolescentes", categoria: "culto", ministerio: "JNI" },
-  { dia: "1ª Sexta", hora: "19h30", nome: "Culto de Homens", categoria: "evento", ministerio: "Homens" },
-  { dia: "3ª Sexta", hora: "22h30", nome: "Vigília da Juventude", categoria: "evento", ministerio: "JNI" },
-  { dia: "Últ. Sexta", hora: "19h30", nome: "Culto de Mulheres", categoria: "evento", ministerio: "Mulheres" },
+  { repeticao: { diaSemana: 0 }, hora: "8h30", nome: "Culto da Manhã", categoria: "culto", ministerio: "Geral" },
+  { repeticao: { diaSemana: 0 }, hora: "9h45", nome: "EBD — Escola Bíblica Dominical", categoria: "culto", ministerio: "DNI" },
+  { repeticao: { diaSemana: 0 }, hora: "19h00", nome: "Culto da Noite", categoria: "culto", ministerio: "Geral" },
+  { repeticao: { diaSemana: 2 }, hora: "19h30", nome: "Culto de Oração", categoria: "culto", ministerio: "Geral" },
+  { repeticao: { diaSemana: 6 }, hora: "19h30", nome: "Culto de Jovens e Adolescentes", categoria: "culto", ministerio: "JNI" },
+  { repeticao: { diaSemana: 5, semana: 1 }, hora: "19h30", nome: "Culto de Homens", categoria: "evento", ministerio: "Homens" },
+  { repeticao: { diaSemana: 5, semana: 3 }, hora: "22h30", nome: "Vigília da Juventude", categoria: "evento", ministerio: "JNI" },
+  { repeticao: { diaSemana: 5, semana: "ultima" }, hora: "19h30", nome: "Culto de Mulheres", categoria: "evento", ministerio: "Mulheres" },
 ];
+
+/** Eventos com data única. Só entram os confirmados pela igreja. */
+export const EVENTOS_ESPECIAIS: EventoEspecial[] = [];
+
+/** Dias em que um encontro fixo não acontece (feriados, por exemplo). */
+export const SUSPENSOES: Suspensao[] = [];
 
 /* ---------- Pastores ---------- */
 export interface Pastor {

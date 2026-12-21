@@ -67,12 +67,14 @@ Componentes de página compartilhados: **`Cabecalho`** (`src/components/cabecalh
 
 `.inr-page-anim` num contêiner escalona uma animação de entrada (respeita `prefers-reduced-motion`). O `App.tsx` já aplica no `<main>` com `key` por rota. **Atenção:** elementos `position: fixed` (toast etc.) não podem ser filhos diretos do contêiner animado — a animação força `opacity: 1`; use um portal para o `body` (ver `contribua.tsx`).
 
+Componentes da agenda (`src/components/agenda/`): `CalendarioMes`, `CartaoEvento` e `GrupoFiltro`, sobre as classes `inr-cal*`, `inr-evento*` e `inr-filtro*`.
+
 Classes específicas de página já portadas: hero com foto (`inr-hero-photo`), versículo (`inr-verse`), valores (`inr-valores-grid`, `inr-valor-card`), DNA (`inr-dna-sec/list/linha`), manifesto (`inr-manif*`), toast (`inr-toast`), pastor em destaque (`inr-pastor-destaque`).
 
 ## Fotos e logos
 
-Aprovadas no handoff e disponíveis em `public/`: `logo-inr-branco.png` (nav/rodapé), `logo-inr-app.jpg` (favicon) e `fotos/foto1..7.jpg` (heros: 1=início, 2=contato, 3=ministérios, 4=sobre, 6=contribua, 7=liderança; 5 reservada à agenda dinâmica da Fase 2). Sempre monte URLs com `urlPublica()` (respeita o base `/site-inr/`).
+Aprovadas no handoff e disponíveis em `public/`: `logo-inr-branco.png` (nav/rodapé), `logo-inr-app.jpg` (favicon) e `fotos/foto1..7.jpg` (heros: 1=início, 2=contato, 3=ministérios, 4=sobre, 6=contribua, 7=liderança; 5=agenda). Sempre monte URLs com `urlPublica()` (respeita o base `/site-inr/`).
 
 ## Nota de escopo
 
-Tokens + CSS + primitivos + **páginas da Fase 1 implementadas** (Início, Sobre, Liderança, Ministérios, Agenda, Contato, Contribua). Os estilos do protótipo da Fase 2 (agenda dinâmica com calendário, player de cultos online, jornada "novo aqui", passos da secretaria, rosca financeira) **não foram portados** — portar junto com as respectivas páginas.
+Tokens + CSS + primitivos + **páginas da Fase 1 implementadas** (Início, Sobre, Liderança, Ministérios, Agenda, Contato, Contribua). Os estilos do protótipo da Fase 2 (player de cultos online, jornada "novo aqui", passos da secretaria, rosca financeira) **não foram portados** — portar junto com as respectivas páginas.

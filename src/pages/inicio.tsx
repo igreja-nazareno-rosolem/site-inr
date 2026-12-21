@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Botao, Cartao, CartaoCulto, Emblema, LinhaAgenda, Sobretitulo } from "@/components/design-system";
 import { Icone } from "@/components/icones/icones";
@@ -5,12 +6,19 @@ import {
   AGENDA_SEMANAL,
   IGREJA,
   MINISTERIOS,
-  PROXIMOS_CULTOS,
+  EVENTOS_ESPECIAIS,
   REDES_SOCIAIS,
+  SUSPENSOES,
   urlPublica,
 } from "@/lib/dados-igreja";
+import { agoraEmSaoPaulo, proximosEncontros, rotuloData, rotuloRepeticao } from "@/lib/agenda";
+
+const FONTES = { fixos: AGENDA_SEMANAL, especiais: EVENTOS_ESPECIAIS, suspensoes: SUSPENSOES };
+// Encontros de toda semana; os mensais aparecem na página Agenda
+const TODA_SEMANA = AGENDA_SEMANAL.filter((item) => item.repeticao.semana === undefined);
 
 export default function Inicio() {
+  const [agora] = useState(() => agoraEmSaoPaulo());
   return (
     <>
       {/* Hero principal com foto e faixa de cultos */}
@@ -54,8 +62,13 @@ export default function Inicio() {
             </Botao>
           </div>
           <div className="inr-svc-strip">
-            {PROXIMOS_CULTOS.map((culto) => (
-              <CartaoCulto key={`${culto.dia}-${culto.hora}`} dia={culto.dia} hora={culto.hora} nome={culto.nome} />
+            {proximosEncontros(agora, 3, FONTES).map((encontro) => (
+              <CartaoCulto
+                key={`${encontro.data}-${encontro.hora}-${encontro.nome}`}
+                dia={rotuloData(encontro, agora.data)}
+                hora={encontro.hora}
+                nome={encontro.nome}
+              />
             ))}
           </div>
         </div>
@@ -123,10 +136,10 @@ export default function Inicio() {
               </Botao>
             </div>
             <div className="inr-sched-list">
-              {AGENDA_SEMANAL.slice(0, 5).map((item) => (
+              {TODA_SEMANA.map((item) => (
                 <LinhaAgenda
-                  key={`${item.dia}-${item.hora}`}
-                  dia={item.dia}
+                  key={`${item.nome}-${item.hora}`}
+                  dia={rotuloRepeticao(item.repeticao)}
                   hora={item.hora}
                   nome={item.nome}
                 />
