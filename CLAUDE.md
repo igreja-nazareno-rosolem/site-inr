@@ -28,9 +28,9 @@ No lint, format, or test setup exists yet (configuring lint/format is a Phase 1 
 
 **Decision: keep and evolve the existing Vite stack — do not rewrite in Next.js.** The site is almost entirely static, hosting must stay free in Phase 1 (GitHub Pages), and the Vite + React base already works end-to-end including CI/CD. Next.js SSG (`output: export`) was considered for SEO, but would mean a rewrite for marginal gain on a ~9-page mostly-static site. Revisit only if Phase 2 needs outgrow this; mitigate SEO via meta tags, Open Graph, and `sitemap.xml` instead.
 
-- Vite 7 + React 19 + TypeScript (strict)
+- Vite 8 + React 19 + TypeScript (strict)
 - Tailwind CSS v4 via `@tailwindcss/vite` — **there is no `tailwind.config`**; theme tokens live in `src/index.css` using `@theme` + CSS variables
-- No shadcn kit: the AI-base `src/components/ui/` was removed as dead code once the INR design system replaced it. The semantic tokens in `src/index.css` stay shadcn-compatible — if Phase 2+ needs a ready Radix component, `npx shadcn@latest add <component>` works without rework
+- No shadcn kit and no `src/components/ui/`: the INR design system covers the UI. The semantic tokens in `src/index.css` are shadcn-compatible — if Phase 2+ needs a ready Radix component, `npx shadcn@latest add <component>` works without rework
 - wouter for routing; TanStack Query provider already wired in `App.tsx` (unused today, kept for Phase 2 dynamic data)
 - Lean dependency set (9 runtime deps): wouter, TanStack Query, qrcode.react, Radix Slot + cva/clsx/tailwind-merge. Add libraries only when a phase actually needs them
 
@@ -63,8 +63,8 @@ Faithful reference: the **"INR Institucional"** project on claude.ai/design (pro
 - **Palette:** gradient Ciano `#00A9E0` → Azul Royal `#2440E8` → Índigo/Violeta `#5B2EC8`; dark background Azul-marinho `#0A1626`; white text/logo `#FFFFFF`
 - **Gradient** (ciano→royal→índigo) on heros and highlights; sections alternate light/dark backgrounds
 - **Buttons/chips:** dark pill style (`#0A1626`), fully rounded corners, bold white text
-- **Typography:** **Manrope** (400–800) for both headings and body — headings weight 800, tracking `-0.02em`. (The real handoff uses Manrope, not Poppins/Archivo; the old Fraunces/Plus Jakarta leftovers were removed.)
-- **Logo:** Nazarene flame + Bible + "INR" monogram in white (use existing SVG or placeholder)
+- **Typography:** **Manrope** (400–800) for both headings and body — headings weight 800, tracking `-0.02em`.
+- **Logo:** Nazarene flame + Bible + "INR" monogram in white (`public/logo-inr-branco.png`)
 - **Accessibility:** adequate contrast over gradients, generous touch targets, keyboard navigation
 
 **The design system AND the Fase-1 pages are implemented in code.** See `DESIGN_SYSTEM.md`. Tokens live in `src/index.css` (`:root` brand vars + `@theme`); the `inr-*` component classes in `src/styles/inr-design-system.css`; typed React primitives (pt-BR API) in `src/components/design-system/`; the design's stroke icon set in `src/components/icones/`. Approved photos/logos from the handoff live in `public/fotos/` and `public/logo-inr-*`.
@@ -73,11 +73,11 @@ Faithful reference: the **"INR Institucional"** project on claude.ai/design (pro
 
 - **Address:** R. Ercílio Antônio Meira, 777 — Jd. Santa Izabel, Hortolândia/SP, 13185-220
 - **Weekly schedule:** Dom 8h30 Culto · 9h45 EBD · 19h Culto; Ter 19h30 oração; Sáb 19h30 JNI + NazaTeen; 1ª sex 19h30 homens; 3ª sex 22h30 vigília; última sex 19h30 mulheres
-- **Pastoral care:** seg–sex 9h–18h; Pr. Isaque +55 19 99450-4004; Secretaria (19) 3869-8121 / WhatsApp 55 19 3869-8121
+- **Pastoral care:** seg–sex 9h–17h; Pr. Isaque +55 19 99450-4004; Secretaria (19) 3869-8121 / WhatsApp 55 19 3869-8121
 - **Giving:** PIX CNPJ `09493935001799` (Sicredi, ag. 2387, c/c 2171-7, favorecido Igreja do Nazareno Rosolém)
 - **Social:** YouTube @nazarenorosolem · Instagram @nazarenorosolem, @nazateenrosolem, @jnisemlimites · Facebook /inrosolem
 - **Identidade ministerial** (documento oficial): slogan "Um Lugar de Novos Começos" · versículo 2Co 5:17 · missão/visão/7 valores/DNA/manifesto — full text in `src/lib/dados-igreja.ts` (`IDENTIDADE`)
-- **Pastors:** Isaque (fundador, desde 2001), Adnan Attuy, Gustavo Fontes, Gabriel, Rivaldo Sena, Jorge
+- **Pastors:** Isaque (fundador, desde 2001), Adnan Attuy, Gabriel, Rivaldo Sena
 - **Team:** Secretaria — Matheus Gabriel; Financeiro — Sidmar; Infantil — Adriana de Paula; JNI — Marcos Cogo; Louvor — Wesley Alves; Mídia — Rafael Fonseca; Social — Rones; MNI — Diego Santos; Casais — Adnan e Débora Attuy; Mulheres — Carla; Homens — Alan; DNI/Discipulado
 - **Ministries:** JNI, NazaTeen, Infantil, Louvor, Mídia, Recepção, DNI, MNI, Casais, Homens, Mulheres, Social
 
@@ -89,7 +89,7 @@ Other sensitive content (official e-mail, institutional texts, photos requiring 
 
 **Phase 2 (structure for it, don't build):** dynamic agenda with category/ministry filters, boletim/avisos, online services (YouTube embeds), per-ministry pages, "Novo aqui?", secretaria services. Leave `// TODO Fase 2` markers where the structure anticipates this.
 
-**Out of scope (Phases 3–4 — do not build):** leader area/login (Firebase), space reservations, financial transparency, event registration. (The old AI-base `transparencia.tsx` was removed with the rest of the AI-generated pages; the approved prototype has a Fase-2+ layout for it in `js/pages-fase2.js` with illustrative percentages, to be built only when the junta provides real numbers.)
+**Out of scope (Phases 3–4 — do not build):** leader area/login (Firebase), space reservations, financial transparency, event registration. (The approved prototype has a Fase-2+ layout for financial transparency in `js/pages-fase2.js` with illustrative percentages, to be built only when the junta provides real numbers.)
 
 ## Process
 
