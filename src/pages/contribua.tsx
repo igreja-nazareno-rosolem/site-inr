@@ -5,6 +5,7 @@ import { Botao, Cartao, Chip, Emblema } from "@/components/design-system";
 import { HeroPagina } from "@/components/hero-pagina";
 import { GlifoWhatsApp, Icone } from "@/components/icones/icones";
 import { PIX, WHATSAPP, linkWhatsApp } from "@/lib/dados-igreja";
+import { descricaoDaRota } from "@/lib/rotas";
 import { gerarPayloadPix } from "@/lib/pix";
 
 const ESTILO_ROTULO: CSSProperties = {
@@ -58,7 +59,7 @@ export default function Contribua() {
             edifica a igreja
           </>
         }
-        texto="Sua contribuição sustenta a obra, os ministérios e o cuidado com as pessoas. Contribua com alegria."
+        texto={descricaoDaRota("/contribua")}
         foto="fotos/foto6.jpg"
       />
 

@@ -2,6 +2,7 @@ import { Botao, Cartao, Emblema } from "@/components/design-system";
 import { HeroPagina } from "@/components/hero-pagina";
 import { GlifoWhatsApp, Icone } from "@/components/icones/icones";
 import { CONTATOS, IGREJA, linkWhatsApp } from "@/lib/dados-igreja";
+import { descricaoDaRota } from "@/lib/rotas";
 
 export default function Contato() {
   return (
@@ -9,7 +10,7 @@ export default function Contato() {
       <HeroPagina
         sobretitulo="Central de Contatos"
         titulo="Com quem falar"
-        texto="Escolha o assunto e fale direto pelo WhatsApp. Atendimento pastoral de segunda a sexta, das 9h às 17h."
+        texto={descricaoDaRota("/contato")}
         foto="fotos/foto2.jpg"
       />
 
